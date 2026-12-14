@@ -1,0 +1,19 @@
+# Attaches Cloud Armor policy "demo4-gateway-armor" to the CinemaBooking backend.
+# NOT applied: the GCP trial account has a Cloud Armor quota of 0
+# (SECURITY_POLICY_RULES), so the policy cannot be created. Apply this only
+# after the policy exists, otherwise the Gateway cannot sync.
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: cinema-cinema-booking
+  namespace: app
+spec:
+  default:
+    securityPolicy: demo4-gateway-armor
+    logging:
+      enabled: true
+      sampleRate: 1000000        # 100% of requests to Cloud Logging (needed to read preview results)
+  targetRef:
+    group: ""
+    kind: Service
+    name: cinema-cinema-booking
